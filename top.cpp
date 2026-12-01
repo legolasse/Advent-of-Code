@@ -61,6 +61,7 @@ typedef pair<ULL,string> PULLS;
 typedef pair<int,char> PIC;
 typedef pair<char,char> PC;
 typedef pair<char,int> PCI;
+typedef map<int,int> MII;
 
 typedef PI Point;
 typedef PD Point2D;

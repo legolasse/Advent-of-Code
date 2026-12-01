@@ -1,38 +1,24 @@
 int main() {
-  int answer1 = 0, answer2 = 0;
+  LL answer1 = 1, answer2 = 1;
 
-  int dial = 50, d2 = 50;
-  string s;
-  while(cin >> s) {
-    int toAdd = atoi(s.c_str()+1);
+  // Find most common ID:
+  MII cnt;
+  vector<PI> sorted;
 
-    if(s[0] == 'L') {
-      FORUI(toAdd) {
-	d2--;
-	if(d2 == 0)
-	  answer2++;
-	if(d2 < 0)
-	  d2 = 99;
-      }
-      dial -= toAdd;
-    }
-    else {
-      FORUI(toAdd) {
-	d2++;
-	if(d2 == 100) {
-	  answer2++;
-	  d2 = 0;
-	}
-      }
-      dial += toAdd;
-    }
+  int a;
+  while(cin >> a)
+    cnt[a]++;
 
-    dial += 1000;
-    dial %= 100;
+  FORIT(MII, cnt)
+    sorted.push_back(PI(-it->second, it->first));
 
-    if(dial == 0)
-      answer1++;
-  }
+  sort(sorted.begin(), sorted.end());
+  FORI(3)
+    answer1 *= sorted[i].second;
+
+  sort(sorted.rbegin(), sorted.rend());
+  FORI(3)
+    answer2 *= sorted[i].second;
 
   cout << "Answer 1: " << answer1 << endl;
   cout << "Answer 2: " << answer2 << endl;
