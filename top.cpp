@@ -23,6 +23,7 @@ using namespace std;
 #define MIN(a,b) ((a) < (b) ? (a) : (b))
 #define MAX(a,b) ((b) < (a) ? (a) : (b))
 #define ABS(a) ((a) < 0 ? -(a) : (a))
+#define SIGN(a) ((a) < 0 ? -1 : 1)
 
 #define FORCAS int cases; cin >> cases; for(int cas = 0; cas < cases; ++cas)
 #define FORI(N) for(int i = 0; i < N; ++i)
